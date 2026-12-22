@@ -1,0 +1,34 @@
+# /etc/systemd/system/tokenplan.service
+# 模板：部署时把 <...> 占位符替换为真实值（建议用 tools/deploy_ecs.py 自动生成）
+[Unit]
+Description=Token Plan usage API service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tokenplan
+Group=tokenplan
+WorkingDirectory=/opt/tokenplan-service
+Environment=HOME=/opt/tokenplan-service
+Environment=HOST=127.0.0.1
+Environment=PORT=3101
+Environment=BL_BIN=/opt/bailian-cli/node_modules/.bin/bl
+Environment=BL_TIMEOUT_MS=15000
+Environment=CACHE_TTL_MS=60000
+# 对外鉴权（与鸿蒙应用“设置”里的账号/密码一致）；不设则免认证
+Environment=AUTH_USER=tokenplan
+Environment=AUTH_PASS=<AUTH_PASS>
+ExecStart=/usr/bin/node /opt/tokenplan-service/server.mjs
+Restart=always
+RestartSec=3
+
+# 加固：只允许写服务目录（.bailian 刷新需要写回）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/tokenplan-service
+
+[Install]
+WantedBy=multi-user.target

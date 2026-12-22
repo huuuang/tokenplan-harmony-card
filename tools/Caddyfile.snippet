@@ -1,0 +1,23 @@
+# 追加到 /etc/caddy/Caddyfile 的独立站点块（先备份原文件！）
+# 作用：公网 :7444 → 本机 127.0.0.1:3101，仅放行 tokenplan 相关路径，其余 404
+# 注意：不要改动该 Caddyfile 里已有的其他站点；非标准端口需在云安全组放行入方向 TCP
+:7444 {
+	encode zstd gzip
+	request_body {
+		max_size 1MB
+	}
+	@tokenplan {
+		path /tokenplan /api/quota /health
+	}
+	handle @tokenplan {
+		reverse_proxy 127.0.0.1:3101
+	}
+	handle {
+		respond 404
+	}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}

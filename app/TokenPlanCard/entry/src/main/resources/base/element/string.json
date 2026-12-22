@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "TokenPlanCard"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "Token Plan 用量"
+    },
+    {
+      "name": "widget_desc",
+      "value": "定期获取 Token Plan 月度用量与 Harness 工具额度"
+    }
+  ]
+}

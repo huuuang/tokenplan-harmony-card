@@ -1,0 +1,58 @@
+{
+  app: {
+    signingConfigs: [
+      {
+        name: 'default',
+        type: 'HarmonyOS',
+        material: {
+          // 归档模板：签名材料与口令已脱敏。用 DevEco Studio 打开工程后，File > Project Structure > Signing Configs
+          // 勾选 Automatically generate signature 重新生成，或替换为你自己的证书路径与口令。
+          certpath: 'C:\\Users\\<USER>\\.ohos\\config\\default_TokenPlanCard_<HASH>.cer',
+          keyAlias: 'debugKey',
+          keyPassword: '<KEY_PASSWORD>',
+          profile: 'C:\\Users\\<USER>\\.ohos\\config\\default_TokenPlanCard_<HASH>.p7b',
+          signAlg: 'SHA256withECDSA',
+          storeFile: 'C:\\Users\\<USER>\\.ohos\\config\\default_TokenPlanCard_<HASH>.p12',
+          storePassword: '<STORE_PASSWORD>',
+        },
+      },
+    ],
+    products: [
+      {
+        name: 'default',
+        signingConfig: 'default',
+        targetSdkVersion: '26.0.0',
+        compatibleSdkVersion: '26.0.0',
+        runtimeOS: 'HarmonyOS',
+        buildOption: {
+          strictMode: {
+            caseSensitiveCheck: true,
+            useNormalizedOHMUrl: true,
+          },
+        },
+      },
+    ],
+    buildModeSet: [
+      {
+        name: 'debug',
+      },
+      {
+        name: 'release',
+      },
+    ],
+  },
+  modules: [
+    {
+      name: 'entry',
+      srcPath: './entry',
+      targets: [
+        {
+          name: 'default',
+          applyToProducts: [
+            'default',
+          ],
+        },
+      ],
+    },
+  ],
+}
