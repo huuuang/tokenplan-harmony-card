@@ -1,0 +1,21 @@
+# 本地构建/IDE 产物
+.hvigor/
+build/
+entry/build/
+oh_modules/
+entry/oh_modules/
+.idea/
+.preview/
+*.hap
+*.app
+__pycache__/
+*.pyc
+
+# 敏感文件：绝不提交
+.ecs_auth.txt
+*.p12
+*.cer
+*.p7b
+*.key
+.env
+*.local
